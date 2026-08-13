@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>para mi novia</title>
+    
+    <!-- CONEXIÓN CON GOOGLE FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=VT323&family=Playwrite+IT+Moderna:wght@100..400&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #FFD1DC !important;
+            background-image: url(corazones.png);
+            background-size: 80px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Fredoka", sans-serif;
+            position: relative;
+        }
+
+        .pantalla-inicio {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* DISEÑO DEL TÍTULO: Más arriba y con sombra pixel art */
+        .pantalla-inicio h1 {
+            font-family: "VT323", monospace; 
+            font-size: 36px; 
+            letter-spacing: 1px;
+            background-color: white;
+            padding: 10px 20px;
+            border: 3px solid black;
+            border-radius: 4px;
+            color: #000000;
+            margin-top: -120px; 
+            margin-bottom: 40px; 
+            box-shadow: 4px 4px 0px #000000; 
+        }
+
+        /* Texto del medio más visible y en negrita */
+        .pantalla-inicio p {
+            font-size: 22px; 
+            font-weight: 700; 
+            color: #444444; 
+            text-shadow: 1px 1px 0px white; 
+            margin-top: 10px;
+        }
+
+        /* DISEÑO BOTÓN DERECHO: Con sombra pixel art */
+        .boton-fondos {
+            position: absolute;
+            top: 50%;
+            right: 50px;
+            transform: translateY(-50%);
+            background-color: #ffffff;
+            color: #000000;
+            border: 3px solid #000000;
+            padding: 15px 25px;
+            font-family: "Fredoka", sans-serif; 
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px #000000; 
+            transition: all 0.2s;
+        }
+
+        .boton-fondos:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-50%) translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #000000; 
+        }
+
+        /* DISEÑO BOTÓN IZQUIERDO: Con sombra pixel art */
+        .boton-carta {
+            position: absolute;
+            top: 50%;
+            left: 50px; 
+            transform: translateY(-50%);
+            background-color: #ffffff;
+            color: #000000;
+            border: 3px solid #000000;
+            padding: 15px 25px;
+            font-family: "Fredoka", sans-serif;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            box-shadow: -4px 4px 0px #000000; 
+            transition: all 0.2s;
+        }
+
+        .boton-carta:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-50%) translate(2px, -2px);
+            box-shadow: -6px 6px 0px #000000;
+        }
+
+        /* SECCIÓN DE FONDOS */
+        .seccion-fondos {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .seccion-fondos h2 {
+            font-family: "VT323", monospace; 
+            font-size: 42px;
+            background-color: white;
+            padding: 10px 20px;
+            border: 3px solid black;
+            border-radius: 4px;
+            margin-bottom: 30px;
+            color: #000000;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .boton-volver {
+            background-color: #ffffff;
+            color: #000000;
+            border: 3px solid #000000;
+            padding: 10px 20px;
+            font-family: "Fredoka", sans-serif; 
+            font-weight: bold;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            box-shadow: 3px 3px 0px #000000;
+            transition: all 0.2s;
+        }
+
+        .boton-volver:hover {
+            background-color: #f0f0f0;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        /* DISEÑO DE LA CARTA */
+        .seccion-carta {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            max-width: 800px; 
+            padding: 30px;
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            box-shadow: 6px 6px 0px #000000;
+            box-sizing: border-box;
+        }
+
+        .contenido-carta {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 100%;
+            gap: 20px;
+        }
+
+        .texto-carta {
+            font-family: "Playwrite IT Moderna", cursive;
+            font-size: 18px;
+            line-height: 2; 
+            color: #2b2b2b;
+            text-align: left;
+            flex: 1; 
+            white-space: pre-line; 
+        }
+
+        .cuadrado-personaje-carta {
+            flex-shrink: 0; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px; 
+        }
+
+        .galeria-fondos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            width: 100%;
+        }
+
+        .tarjeta-fondo {
+            background-color: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 4px;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            display: block;
+            transition: transform 0.2s;
+        }
+
+        .tarjeta-fondo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA PRINCIPAL -->
+    <div id="inicio" class="pantalla-inicio">
+        <h1>🌷 Feliz aniversario amoor 🌷</h1>
+        <p>te mereces más que esto amor <3</p>
+
+        <!-- Ambos botones interactivos -->
+        <button onclick="mostrarCarta()" class="boton-carta">
+            Una carta para ti amor
+        </button>
+
+        <button onclick="mostrarFondos()" class="boton-fondos">
+            Amor aqui tienes unas cositas
+        </button>
+    </div>
+
+    <!-- SECCIÓN DE FONDOS DE PANTALLA -->
+    <div id="fondos" class="seccion-fondos">
+        <button onclick="regresarInicio()" class="boton-volver">⬅ Volver</button>
+        <h2> para ti amoor</h2>
+        <div class="galeria-fondos">
+            <a class="tarjeta-fondo" href="fondo snoopy cas.png" target="_blank"><img src="fondo snoopy cas.png" alt="Fondo Snoopy"></a>
+            <a class="tarjeta-fondo" href="mimikyu_1.png" target="_blank"><img src="mimikyu_1.png" alt="Fondo Mimikyu"></a>
+            <a class="tarjeta-fondo" href="https://picsum.photos" target="_blank"><img src="https://picsum.photos" alt="Fondo 3"></a>
+            <a class="tarjeta-fondo" href="https://picsum.photos" target="_blank"><img src="https://picsum.photos" alt="Fondo 4"></a>
+            <a class="tarjeta-fondo" href="https://picsum.photos" target="_blank"><img src="https://picsum.photos" alt="Fondo 5"></a>
+            <a class="tarjeta-fondo" href="https://picsum.photos" target="_blank"><img src="https://picsum.photos" alt="Fondo 6"></a>
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE LA CARTA -->
+    <div id="carta" class="seccion-carta">
+        <div style="width: 100%; text-align: left;">
+            <button onclick="regresarInicio()" class="boton-volver">⬅ Volver</button>
+        </div>
+        
+        <div class="contenido-carta">
+            <div class="texto-carta">
+                Para mi amor.
+
+                ya es un año desde que decidimos empezar una relación que ha logrado sobrevivir a toda adversidad que se nos ha presentado, gracias por ser mi compañera de vida este año, ojalá poder vivir más cosas a tu lado y que no me dejes de acompañar en lo que me queda de vida
+                
+                te amo muchísimo mi amor, feliz aniversario mi amor.
+            </div>
+
+            <div class="cuadrado-personaje-carta">
+                <img id="snoopy" src="noopy.gif" alt="snoopy-girando.gif" width="160" onclick="interactuarsnoopy()" style="cursor:pointer;">
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTROL DE INTERACTIVIDAD -->
+    <script>
+        function interactuarsnoopy() {
+            let imagenSnoopy = document.getElementById('snoopy');
+            imagenSnoopy.src = 'snoopy-girando.gif';
+            setTimeout(function() {
+                imagenSnoopy.src = 'noopy.gif';
+            }, 3000);
+        }
+
+        function mostrarFondos() {
+            document.getElementById('inicio').style.display = 'none';
+            document.getElementById('fondos').style.display = 'flex';
+        }
+
+        function mostrarCarta() {
+            document.getElementById('inicio').style.display = 'none';
+            document.getElementById('carta').style.display = 'flex';
+        }
+
+        function regresarInicio() {
+            document.getElementById('fondos').style.display = 'none';
+            document.getElementById('carta').style.display = 'none';
+            document.getElementById('inicio').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
